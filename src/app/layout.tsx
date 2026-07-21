@@ -1,25 +1,15 @@
 import "./globals.css";
-import Sidebar from "@/components/layout/Sidebar";
-import Footer from "@/components/layout/Footer";
+import { Roboto } from "next/font/google";
 
-export const metadata = {
-  title: "Torque&Café",
-  description: "Sistema de gestión de autos y turnos",
-};
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="flex min-h-screen bg-black text-white">
-        {/* Sidebar */}
-        <Sidebar />
-
-        {/* Contenido principal */}
-        <main className="flex-1 p-8 overflow-y-auto">
-          {children}
-          <Footer />
-        </main>
-      </body>
+      <body className={roboto.className}>{children}</body>
     </html>
   );
 }
